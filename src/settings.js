@@ -1,6 +1,5 @@
-module.exports = {
-
-  title: 'Vue Admin Template',
+export default {
+  title: "Vue 3 Admin Template",
 
   /**
    * @type {boolean} true | false
@@ -12,5 +11,5 @@ module.exports = {
    * @type {boolean} true | false
    * @description Whether show the logo in sidebar
    */
-  sidebarLogo: false
-}
+  sidebarLogo: false,
+};
