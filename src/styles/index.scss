@@ -1,15 +1,22 @@
-@import './variables.scss';
-@import './mixin.scss';
-@import './transition.scss';
-@import './element-ui.scss';
-@import './sidebar.scss';
+@import "./variables.scss";
+@import "./mixin.scss";
+@import "./transition.scss";
+@import "./element-ui.scss";
+@import "./sidebar.scss";
 
 body {
   height: 100%;
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  font-family: Helvetica Neue, Helvetica, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial, sans-serif;
+  font-family:
+    Helvetica Neue,
+    Helvetica,
+    PingFang SC,
+    Hiragino Sans GB,
+    Microsoft YaHei,
+    Arial,
+    sans-serif;
 }
 
 label {
@@ -62,4 +69,30 @@ div:focus {
 // main-container global css
 .app-container {
   padding: 20px;
+}
+
+/* --- ФИКС ДЛЯ NESTED MENU (Идеальный пиксель-перфект) --- */
+.el-alert {
+  padding: 8px 16px !important;
+}
+
+/* Добавляем те самые 8px по бокам для контента */
+.el-alert__content {
+  padding: 0 8px !important;
+}
+
+/* 1. По умолчанию все заголовки делаем ТОНКИМИ (для самого глубокого уровня) */
+.el-alert__title {
+  font-weight: normal !important;
+  font-size: 13px !important;
+  line-height: 18px !important;
+}
+
+/* 2. МАГИЯ CSS: Если внутри алерта есть вложенный алерт, делаем заголовок ЖИРНЫМ */
+.el-alert:has(.el-alert) > .el-alert__content > .el-alert__title {
+  font-weight: bold !important;
+}
+
+.el-alert__description {
+  margin-top: 0 !important;
 }
